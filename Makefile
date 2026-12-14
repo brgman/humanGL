@@ -14,7 +14,7 @@ NAME     = humangl
 ZIG      = zig
 VIDEODRV = x11
 
-.PHONY: all $(NAME) run clean fclean re
+.PHONY: all $(NAME) run clean fclean re install
 
 all: $(NAME)
 
@@ -24,6 +24,11 @@ $(NAME):
 
 run:
 	SDL_VIDEODRIVER=$(VIDEODRV) $(ZIG) build run
+
+install:
+	bash install-zig-in-home-dir.sh
+	exec zsh
+	zig version
 
 clean:
 	rm -rf .zig-cache
